@@ -22,6 +22,11 @@ ones got past you. It also saves your results so you can track your progress ove
 
 ### 1. Set up
 
+Put the headset on and stand in an open space before you open the app. A voice asks you to look
+straight ahead, then says **"Ready"** once the goal and shooter are in place around you. If
+they're facing the wrong way, look at the **RECENTER** target to the left of the shooter for
+5 seconds, then look the way you want to face.
+
 Take the controller out of the stick mount. On your left you'll see a **settings board**.
 Point the controller at it and pull the trigger to:
 
@@ -51,7 +56,8 @@ between. A counter shows how many shots are left.
 
 Every shot is on target, so each one ends in one of two ways:
 
-- **Save:** the ball touches the virtual cylinder, which is adjacent to the controller.
+- **Save:** the ball touches the virtual stick head (the oval next to the controller) or goes
+  into the pocket behind it.
   You'll see **SAVE!**, feel a light tap in the controller, and hear the crowd cheer.
 - **Goal:** the ball got past you. You'll see **GOAL!**, feel a buzz, and hear the crowd boo.
 
@@ -59,12 +65,12 @@ Every shot is on target, so each one ends in one of two ways:
 
 When the last shot is done, the app shows:
 
-- **A heatmap on the goal:** colored areas showing where shots went and how many you saved
-  in each spot (for example, `Top left: 2/2`).
+- **A heatmap of the goal:** a panel to your front right with colored areas showing where shots
+  went and how many you saved in each spot (for example, `Top left: 2/2`).
 - **Shot trails:** lines in the air showing the path of each shot.
 - **A spoken summary:** a voice reads out how the session went.
 
-The results stay up until you start the next session.
+The results stay up until you start the next session. Warm-up sessions don't add any.
 
 ### 5. Look back at earlier sessions
 
@@ -98,7 +104,8 @@ headset, and nothing is uploaded or exported.
    template, but this is the real training scene.
 3. **To test in the Editor:** press Play, then press **Space** to start a session. Use the
    mouse to click buttons on the settings board, and press **L**, **H** or **R** in place of
-   the voice commands "Lifetime", "Last session" and "Repeat".
+   the voice commands "Lifetime", "Last session" and "Repeat". During a shot, press **S** to
+   count it as a save.
 4. **To run on the headset:** build and deploy to the Magic Leap 2 like any other Magic Leap
    Unity project. The virtual floor lines up with your real floor. If it doesn't, use the
    **FLOOR** buttons on the settings board.
@@ -109,12 +116,14 @@ All of the project's own code is in `Assets/Scripts/Lacrosse/`:
 
 | What it does | Scripts |
 |---|---|
-| Runs the session and fires shots with realistic ball flight | `RandomLauncher`, `BallFlight`, `ShooterAnimationController`, `LacrosseStickGrip` |
+| Runs the session and fires shots with realistic ball flight | `RandomLauncher`, `BallFlight`, `FloorBoundary`, `QuadrantMath`, `ShooterAnimationController`, `LacrosseStickGrip` |
+| Places the world around the player (launch, RECENTER, FLOOR) | `WorldPlacement` |
 | Decides whether each shot was a save or a goal | `GoalDetector`, `GoalieSaveZone` |
 | Controller vibration and crowd sounds | `ShotOutcomeHaptics`, `CrowdAmbience` |
-| Heatmap, shot trails and spoken summary | `ShotHeatmapRecorder`, `ShotPathRecorder`, `ShotPathVisualizer`, `SessionSummarySpeaker` |
-| Players and saved session history | `PlayerProfileStore`, `SessionLogger`, `SessionHistory` |
-| Settings board, difficulty, gaze start and voice commands | `SettingsPage`, `RayButton`, `ControllerRayPointer`, `DifficultySelector`, `GazeStartTarget`, `VoiceCommands` |
+| Heatmap, shot trails and spoken summary | `ShotHeatmapRecorder`, `ShotPathRecorder`, `ShotPathVisualizer`, `SessionSummarySpeaker`, `TextToSpeech` |
+| Shots-left counter | `ShotsRemainingDisplay` |
+| Players and saved session history | `PlayerProfileStore`, `SessionLogger`, `SessionHistory`, `SessionFiles`, `SessionRecord` |
+| Settings board, difficulty, gaze start and voice commands | `SettingsPage`, `RayButton`, `ControllerRayPointer`, `DifficultySelector`, `DifficultyLevel`, `GazeStartTarget`, `VoiceCommands` |
 
 ---
 
